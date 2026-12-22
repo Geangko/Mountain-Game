@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irumis: L'Ascension</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <div id="ui-overlay">
+            <div id="title-screen" class="screen active">
+                <h1 class="game-title">IRUMIS</h1>
+                <h2 class="game-subtitle">L'Ascension</h2>
+                <p class="game-lore">Les dieux ont décimé notre peuple.<br>Il est temps de gravir la montagne<br>et de leur défier.</p>
+                <button id="start-btn" class="game-btn">Commencer l'Ascension</button>
+            </div>
+
+            <div id="class-select" class="screen">
+                <h2 class="screen-title">Choisis ta Classe</h2>
+                <div class="class-grid">
+                    <div class="class-card" data-class="archer">
+                        <div class="class-icon">🏹</div>
+                        <h3>Archer</h3>
+                        <p>Attaques à distance<br>Rapide et agile</p>
+                        <div class="class-stats">
+                            <span>Vie: ⭐⭐</span>
+                            <span>Dégâts: ⭐⭐⭐</span>
+                        </div>
+                    </div>
+                    <div class="class-card" data-class="knight">
+                        <div class="class-icon">⚔️</div>
+                        <h3>Chevalier</h3>
+                        <p>Force brute au corps à corps<br>Tank robuste</p>
+                        <div class="class-stats">
+                            <span>Vie: ⭐⭐⭐⭐⭐</span>
+                            <span>Dégâts: ⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+                    <div class="class-card" data-class="assassin">
+                        <div class="class-icon">🗡️</div>
+                        <h3>Assassin</h3>
+                        <p>Frappe rapide et mortelle<br>Très/mobile</p>
+                        <div class="class-stats">
+                            <span>Vie: ⭐</span>
+                            <span>Dégâts: ⭐⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+                    <div class="class-card" data-class="necromancer">
+                        <div class="class-icon">💀</div>
+                        <h3>Nécromancien</h3>
+                        <p>Drain de vie et invocation<br>Maîtrise de la mort</p>
+                        <div class="class-stats">
+                            <span>Vie: ⭐⭐⭐</span>
+                            <span>Dégâts: ⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+                    <div class="class-card" data-class="mage">
+                        <div class="class-icon">🔥</div>
+                        <h3>Mage</h3>
+                        <p>Boules de feu destructrices<br>Magie élémentaire</p>
+                        <div class="class-stats">
+                            <span>Vie: ⭐⭐</span>
+                            <span>Dégâts: ⭐⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-hud" class="hidden">
+                <div class="hud-left">
+                    <div class="health-bar">
+                        <div class="health-fill" id="health-fill"></div>
+                        <span id="health-text">100/100</span>
+                    </div>
+                    <div class="mana-bar">
+                        <div class="mana-fill" id="mana-fill"></div>
+                        <span id="mana-text">100/100</span>
+                    </div>
+                </div>
+                <div class="hud-center">
+                    <div id="altitude">Altitude: 0m</div>
+                    <div id="class-display"></div>
+                </div>
+                <div class="hud-right">
+                    <div id="enemies-defeated">Ennemis: 0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

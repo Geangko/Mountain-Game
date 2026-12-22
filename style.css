@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0f;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #e0e0e0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    border: 2px solid #2a2a3a;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(100, 100, 255, 0.2);
+}
+
+#gameCanvas {
+    display: block;
+    background: linear-gradient(to bottom, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(10, 10, 15, 0.95);
+    pointer-events: all;
+    padding: 40px;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Title Screen */
+.game-title {
+    font-size: 72px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ff6b6b, #ffa502, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+    letter-spacing: 8px;
+    margin-bottom: 10px;
+}
+
+.game-subtitle {
+    font-size: 28px;
+    color: #a0a0c0;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.game-lore {
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #808090;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.game-btn {
+    background: linear-gradient(135deg, #6b2d5c, #8b3a7a);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.game-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(139, 58, 122, 0.6);
+}
+
+/* Class Select */
+.screen-title {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: #e0e0f0;
+    text-shadow: 0 0 20px rgba(100, 100, 255, 0.3);
+}
+
+.class-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 700px;
+}
+
+.class-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 2px solid #2a2a4a;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.class-card:hover {
+    border-color: #6b5ce7;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(107, 92, 231, 0.3);
+}
+
+.class-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.class-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #e0e0f0;
+}
+
+.class-card p {
+    font-size: 12px;
+    color: #808090;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.class-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    color: #a0a0b0;
+}
+
+/* HUD */
+#game-hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(10,10,15,0.8), transparent);
+}
+
+.hud-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.health-bar, .mana-bar {
+    position: relative;
+    width: 200px;
+    height: 24px;
+    background: rgba(0,0,0,0.5);
+    border: 2px solid #2a2a3a;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4444, #ff6b6b);
+    transition: width 0.3s ease;
+}
+
+.mana-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4444ff, #6b6bff);
+    transition: width 0.3s ease;
+}
+
+.health-bar span, .mana-bar span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+}
+
+.hud-center {
+    text-align: center;
+}
+
+#altitude {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+#class-display {
+    font-size: 14px;
+    color: #a0a0c0;
+    margin-top: 4px;
+}
+
+.hud-right {
+    text-align: right;
+}
+
+#enemies-defeated {
+    font-size: 16px;
+    color: #ff6b6b;
+}
