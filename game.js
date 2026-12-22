@@ -150,17 +150,17 @@ class Player {
         // Movement
         const speed = this.cls.speed;
         this.vx = 0;
-        if (game.keys['arrowleft'] || game.keys['a']) {
+        if (game.keys['q'] || game.keys['arrowleft']) {
             this.vx = -speed;
             this.facing = -1;
         }
-        if (game.keys['arrowright'] || game.keys['d']) {
+        if (game.keys['d'] || game.keys['arrowright']) {
             this.vx = speed;
             this.facing = 1;
         }
 
         // Jump
-        if ((game.keys['arrowup'] || game.keys['w'] || game.keys[' ']) && this.onGround) {
+        if ((game.keys['arrowup'] || game.keys[' ']) && this.onGround) {
             this.vy = -this.cls.jumpPower;
             this.onGround = false;
         }
@@ -189,7 +189,7 @@ class Player {
         }
 
         // Attack
-        if ((game.keys['j'] || game.keys['x']) && this.attackCooldown === 0 && this.mana >= this.cls.attackCost) {
+        if ((game.keys['w'] || game.keys['x']) && this.attackCooldown === 0 && this.mana >= this.cls.attackCost) {
             this.attack();
         }
 
